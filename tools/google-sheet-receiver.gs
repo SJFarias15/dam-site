@@ -13,12 +13,16 @@ function doPost(e) {
   }
   let p = {};
   try { p = JSON.parse(e.postData.contents); } catch (err) { return ContentService.createTextOutput("bad json").setMimeType(ContentService.MimeType.TEXT); }
-  sheet.appendRow([
+  const vals = [
     new Date(), p.name || "", p.email || "", p.phone || "",
     Array.isArray(p.needs) ? p.needs.join(", ") : (p.needs || ""),
     p.revenue || "", p.budget || "", p.international ? "Yes" : "",
     p.notes || "", p.page || "", p.referrer || ""
-  ]);
+  ];
+  // Store columns B onward as plain text so values like "+44 ..." are not read as formulas.
+  const row = sheet.getLastRow() + 1;
+  sheet.getRange(row, 2, 1, vals.length - 1).setNumberFormat("@");
+  sheet.getRange(row, 1, 1, vals.length).setValues([vals]);
   return ContentService.createTextOutput("ok").setMimeType(ContentService.MimeType.TEXT);
 }
 

@@ -1,0 +1,24 @@
+# DAM Consulting site (December 2026 build)
+
+```
+index.html               Home                      https://www.dambizconsulting.com/
+us-business-setup.html   U.S. setup for non-residents   .../us-business-setup  (clean URL via _redirects)
+start.html               Intake questionnaire      .../start
+assets/                  site.css, logos, headshot, icons, og-image
+robots.txt, sitemap.xml  Search engines
+_redirects, _headers     Netlify: clean URLs, force www, caching
+```
+
+## Deploy
+Drag the whole `dam-site` folder onto Netlify > Deploys. Everything in it replaces the previous deploy.
+
+## Still blank (search and replace)
+- `META_PIXEL_ID = ""` in start.html, and the `<!-- META PIXEL -->` comment in index.html and us-business-setup.html
+- `CALENDLY_URL` in start.html
+- `[EMAIL]`, `[PHONE]`, `hello@dambizconsulting.com`, `tel:+10000000000` in the footer (index.html and us-business-setup.html)
+- TikTok and Facebook URLs on the About section of index.html
+
+## After deploy
+1. Google Search Console: add property `www.dambizconsulting.com` (the TXT verification record in GoDaddy already exists, so use the DNS method), then submit `https://www.dambizconsulting.com/sitemap.xml`.
+2. Netlify > Domain management: make sure `www.dambizconsulting.com` is the primary domain. The `_redirects` file also forces www.
+3. Test `/start` and `/us-business-setup` without `.html` in the address.

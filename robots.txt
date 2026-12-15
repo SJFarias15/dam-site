@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /start.html
+
+Sitemap: https://www.dambizconsulting.com/sitemap.xml

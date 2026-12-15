@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DAM Consulting: the 60-second check</title>
+<meta name="description" content="Four quick questions. Dajon follows up personally within one business day.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://www.dambizconsulting.com/start.html">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DAM Consulting: the 60-second check">
+<meta property="og:description" content="Tell us where your business stands. Dajon follows up within one business day.">
+<meta property="og:image" content="https://www.dambizconsulting.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.dambizconsulting.com/start.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.dambizconsulting.com/assets/og-image.png">
+<link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#F4FAFD; --card:#FFFFFF; --fg:#13232B; --muted:#4E6471;
+  --accent:#1B8FC9; --accent-dk:#146E9B; --tint:#EAF5FB; --line:#CFE6F3; --on-accent:#FFFFFF;
+  --ok:#1F8A5A; --err:#C2410C;
+  --display:"Fraunces",Georgia,serif; --body:"Inter",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);min-height:100%}
+img{max-width:100%}
+.wrap{max-width:680px;margin:0 auto;padding-block:32px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand .logo{display:flex;align-items:center}
+.brand .step{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.rail{height:6px;border-radius:999px;background:var(--line);overflow:hidden}
+.rail i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .35s ease}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:36px 32px;box-shadow:0 20px 50px rgba(27,143,201,.10);display:flex;flex-direction:column;gap:24px;min-height:420px}
+@media (max-width:480px){.card{padding:28px 20px;border-radius:20px}}
+.screen{display:flex;flex-direction:column;gap:22px;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen{animation:none}.rail i{transition:none}}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1,h2{font-family:var(--display);font-weight:500;letter-spacing:-0.015em;margin:0;text-wrap:balance;line-height:1.12}
+h1{font-size:40px}h2{font-size:32px}
+@media (max-width:480px){h1{font-size:32px}h2{font-size:27px}}
+p{margin:0;line-height:1.6}
+.lead{color:var(--muted);font-size:17px;max-width:52ch}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;font:inherit;font-size:16px;font-weight:500;color:var(--fg);cursor:pointer;min-height:56px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--accent);background:var(--tint)}
+.opt:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt[aria-checked="true"]{border-color:var(--accent);background:var(--tint)}
+.opt .box{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--on-accent);transition:background .15s,border-color .15s}
+.opt .box.round{border-radius:999px}
+.opt[aria-checked="true"] .box{background:var(--accent);border-color:var(--accent)}
+.opt .box svg{opacity:0}.opt[aria-checked="true"] .box svg{opacity:1}
+.opt .key{margin-left:auto;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-variant-numeric:tabular-nums}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font:inherit;font-size:16px;font-weight:600;border:1.5px solid transparent;cursor:pointer;transition:background .15s,transform .15s;text-decoration:none}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--accent);color:var(--on-accent)}.btn-primary:hover{background:var(--accent-dk)}
+.btn-primary:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-ghost{background:transparent;color:var(--muted);border-color:var(--line)}.btn-ghost:hover{background:var(--tint);color:var(--fg)}
+.hint{font-size:13px;color:var(--muted)}
+.fields{display:flex;flex-direction:column;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:14px;font-weight:600}
+.field label span{color:var(--muted);font-weight:400}
+input,textarea{font:inherit;font-size:16px;padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);width:100%;min-height:50px}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--accent)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:520px){.row{grid-template-columns:1fr}}
+.error{color:var(--err);font-size:13px;min-height:1em}
+.done{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.done .mark{width:64px;height:64px;border-radius:999px;background:var(--tint);display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.summary{display:flex;flex-direction:column;gap:8px;width:100%;border-top:1px solid var(--line);padding-top:18px}
+.summary div{display:flex;justify-content:space-between;gap:16px;font-size:14px}
+.summary div span:first-child{color:var(--muted)}
+.summary div span:last-child{text-align:right;font-weight:500}
+.preview{width:100%;background:var(--tint);border-radius:12px;padding:14px;font-size:12px;line-height:1.5;color:var(--muted);overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+.foot{text-align:center;font-size:12px;color:var(--muted)}
+.foot a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <a class="logo" href="index.html" aria-label="DAM Consulting home"><img src="assets/dam-logo.png" alt="DAM Consulting" style="height:44px;width:auto;display:block"></a>
+    <div class="step" id="stepLabel">Step 1 of 4</div>
+  </header>
+  <div class="rail" aria-hidden="true"><i id="railFill"></i></div>
+
+  <main class="card" id="card" aria-live="polite"></main>
+
+  <p class="foot">Takes about 60 seconds. Your info goes straight to Dajon, never to a list. <a href="index.html">dambizconsulting.com</a></p>
+</div>
+
+<script>
+/* ============================================================
+   CONFIG
+   WEBHOOK_URL: Slack Incoming Webhook or Zapier/Make catch hook.
+   META_PIXEL_ID: fires PageView on load, FlowStarted on the first answer,
+                  StepCompleted per step, and Lead on completion.
+   CALENDLY_URL: shown on the thank-you screen.
+   ============================================================ */
+const WEBHOOK_URL = "https://hooks.slack.com/services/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";
+const META_PIXEL_ID = "";
+const CALENDLY_URL = "https://calendly.com/dam_consulting_advisory/15-min-strategy-session";
+
+const STEPS = [
+  { id:"help", eyebrow:"Question 1", title:"What do you need help with?", lead:"Check everything that applies.", multi:true,
+    options:["Bookkeeping","Tax prep","Tax strategy or planning","Fractional CFO","Starting a U.S. business from abroad","Not sure yet"] },
+  { id:"revenue", eyebrow:"Question 2", title:"What's your annual revenue?", lead:"A rough number is fine. If you're pre-launch, pick the first one.", multi:false,
+    options:["Under $50K","$50K to $250K","$250K to $1M","Over $1M"] },
+  { id:"budget", eyebrow:"Question 3", title:"What's your monthly budget for financial help?", lead:"This helps us point you to the right package.", multi:false,
+    options:["Under $300","$300 to $750","$750 to $2,000","Over $2,000"] },
+  { id:"contact", eyebrow:"Last step", title:"Where should Dajon reach you?", lead:"He'll follow up personally, usually within one business day." }
+];
+
+const state = { idx:0, answers:{ help:[], revenue:"", budget:"" }, contact:{ name:"", email:"", phone:"", notes:"" }, done:false };
+try{ const s=localStorage.getItem("dam-intake-draft"); if(s){ const d=JSON.parse(s); if(d && d.answers){ Object.assign(state.answers,d.answers); Object.assign(state.contact,d.contact||{}); } } }catch(e){}
+function saveDraft(){ try{ localStorage.setItem("dam-intake-draft", JSON.stringify({answers:state.answers, contact:state.contact})); }catch(e){} }
+
+const card = document.getElementById("card");
+const check = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
+const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+function esc(s){ return String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+let flowStarted=false; try{ flowStarted=sessionStorage.getItem("dam-flow-started")==="1"; }catch(e){}
+function track(ev,params){ try{ if(window.fbq) fbq("trackCustom",ev,params||{}); }catch(e){} }
+
+function render(){
+  const total = STEPS.length;
+  document.getElementById("stepLabel").textContent = state.done ? "Done" : `Step ${state.idx+1} of ${total}`;
+  document.getElementById("railFill").style.width = state.done ? "100%" : `${(state.idx/total)*100}%`;
+  if(state.done){ renderDone(); return; }
+  const s = STEPS[state.idx];
+  if(s.id==="contact"){ renderContact(s); return; }
+  const chosen = s.multi ? state.answers[s.id] : [state.answers[s.id]];
+  card.innerHTML = `
+    <div class="screen">
+      <span class="eyebrow">${esc(s.eyebrow)}</span>
+      <div><h2>${esc(s.title)}</h2></div>
+      <p class="lead">${esc(s.lead)}</p>
+      <div class="opts" role="${s.multi?"group":"radiogroup"}" aria-label="${esc(s.title)}">
+        ${s.options.map((o,i)=>`<button type="button" class="opt" role="${s.multi?"checkbox":"radio"}" aria-checked="${chosen.includes(o)}" data-opt="${esc(o)}">
+          <span class="box ${s.multi?"":"round"}">${check}</span><span>${esc(o)}</span><span class="key" aria-hidden="true">${i+1}</span></button>`).join("")}
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" id="back" ${state.idx===0?"hidden":""}>Back</button>
+        <span class="hint">${s.multi?"Press a number to toggle, Enter to continue":"Press a number to pick and continue"}</span>
+        <button type="button" class="btn btn-primary" id="next" ${chosen.filter(Boolean).length?"":"disabled"}>Continue ${arrow}</button>
+      </div>
+    </div>`;
+  card.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>pick(s,b.dataset.opt)));
+  card.querySelector("#next").addEventListener("click",next);
+  const back=card.querySelector("#back"); if(back) back.addEventListener("click",prev);
+  const first=card.querySelector(".opt"); if(first) first.focus({preventScroll:true});
+}
+function pick(s,o){
+  if(!flowStarted){ flowStarted=true; try{ sessionStorage.setItem("dam-flow-started","1"); }catch(e){} track("FlowStarted",{step:s.id}); }
+  if(s.multi){ const a=state.answers[s.id]; const i=a.indexOf(o); i>=0?a.splice(i,1):a.push(o); saveDraft(); render(); }
+  else { state.answers[s.id]=o; saveDraft(); render(); setTimeout(next,260); }
+}
+function next(){ const s=STEPS[state.idx]; if(s.multi && !state.answers[s.id].length) return; if(!s.multi && s.id!=="contact" && !state.answers[s.id]) return; track("StepCompleted",{step:s.id,step_number:state.idx+1}); state.idx=Math.min(state.idx+1,STEPS.length-1); render(); }
+function prev(){ state.idx=Math.max(state.idx-1,0); render(); }
+
+function renderContact(s){
+  const c=state.contact;
+  const intl = state.answers.help.includes("Starting a U.S. business from abroad");
+  card.innerHTML = `
+    <form class="screen" id="contactForm" novalidate>
+      <span class="eyebrow">${esc(s.eyebrow)}</span>
+      <div><h2>${esc(s.title)}</h2></div>
+      <p class="lead">${esc(s.lead)}</p>
+      <div class="fields">
+        <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" required value="${esc(c.name)}"></div>
+        <div class="row">
+          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required value="${esc(c.email)}"></div>
+          <div class="field"><label for="f-phone">Phone <span>${intl?"(with country code)":""}</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required value="${esc(c.phone)}" placeholder="${intl?"+44 7700 900123":""}"></div>
+        </div>
+        <div class="field"><label for="f-notes">Anything else we should know? <span>(optional)</span></label><textarea id="f-notes" name="notes" placeholder="${intl?"Your country, what you sell, and whether you already have a U.S. company":"Your business, your timeline, what's keeping you up at night"}">${esc(c.notes)}</textarea></div>
+        <p class="error" id="err" role="alert"></p>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" id="back">Back</button>
+        <span class="hint">No spam. No lists. Just Dajon.</span>
+        <button type="submit" class="btn btn-primary" id="submit">Send to Dajon ${arrow}</button>
+      </div>
+    </form>`;
+  const f=card.querySelector("#contactForm");
+  f.querySelectorAll("input,textarea").forEach(el=>el.addEventListener("input",()=>{ state.contact[el.name]=el.value; saveDraft(); }));
+  card.querySelector("#back").addEventListener("click",prev);
+  f.addEventListener("submit",onSubmit);
+  f.querySelector("#f-name").focus({preventScroll:true});
+}
+
+function buildPayload(){
+  const a=state.answers, c=state.contact;
+  return {
+    source:"DAM Consulting intake", submitted_at:new Date().toISOString(),
+    name:c.name.trim(), email:c.email.trim(), phone:c.phone.trim(), notes:c.notes.trim(),
+    needs:a.help, revenue:a.revenue, budget:a.budget,
+    international:a.help.includes("Starting a U.S. business from abroad"),
+    page:location.href, referrer:document.referrer||""
+  };
+}
+function slackText(p){
+  return [p.international?`*New INTERNATIONAL lead from the DAM intake form* :earth_americas:`:`*New lead from the DAM intake form*`,
+    `*Name:* ${p.name}`, `*Email:* ${p.email}`, `*Phone:* ${p.phone}`,
+    `*Needs:* ${p.needs.join(", ")}`, `*Revenue:* ${p.revenue}`, `*Budget:* ${p.budget}`,
+    p.notes?`*Notes:* ${p.notes}`:null, `_${p.submitted_at}_`].filter(Boolean).join("\n");
+}
+async function send(p){
+  if(!WEBHOOK_URL) return {mode:"preview"};
+  const isSlack = /hooks\.slack\.com/.test(WEBHOOK_URL);
+  const body = isSlack ? JSON.stringify({text:slackText(p)}) : JSON.stringify(p);
+  try{
+    const r = await fetch(WEBHOOK_URL,{method:"POST",mode:isSlack?"no-cors":"cors",headers:isSlack?{}:{"Content-Type":"application/json"},body});
+    if(!isSlack && !r.ok) throw new Error("HTTP "+r.status);
+    return {mode:"sent"};
+  }catch(e){
+    try{ await fetch(WEBHOOK_URL,{method:"POST",mode:"no-cors",body}); return {mode:"sent"}; }catch(e2){ return {mode:"failed",error:String(e2)}; }
+  }
+}
+async function onSubmit(ev){
+  ev.preventDefault();
+  const c=state.contact, err=card.querySelector("#err");
+  const intl = state.answers.help.includes("Starting a U.S. business from abroad");
+  if(!c.name.trim()){ err.textContent="Please add your name."; card.querySelector("#f-name").focus(); return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email.trim())){ err.textContent="That email doesn't look right."; card.querySelector("#f-email").focus(); return; }
+  if(c.phone.replace(/\D/g,"").length<(intl?7:10)){ err.textContent=intl?"Please add a phone number with your country code.":"Please add a phone number with area code."; card.querySelector("#f-phone").focus(); return; }
+  err.textContent="";
+  const btn=card.querySelector("#submit"); btn.disabled=true; btn.textContent="Sending…";
+  const p=buildPayload();
+  const res=await send(p);
+  if(res.mode==="failed"){ btn.disabled=false; btn.innerHTML="Send to Dajon "+arrow; err.textContent="We couldn't send that. Check your connection and try again."; return; }
+  try{ if(window.fbq) fbq("track","Lead",{content_name:"DAM intake",content_category:p.needs.join(", ")}); }catch(e){}
+  state.done=true; state.result=res; state.payload=p;
+  try{ localStorage.removeItem("dam-intake-draft"); }catch(e){}
+  render();
+}
+function renderDone(){
+  const p=state.payload, preview=state.result.mode==="preview";
+  const first=esc(p.name.split(" ")[0]);
+  const q=new URLSearchParams({name:p.name, email:p.email, hide_gdpr_banner:"1"}).toString();
+  const bookUrl=CALENDLY_URL+(CALENDLY_URL.includes("?")?"&":"?")+q;
+  card.innerHTML = `
+    <div class="screen done">
+      <div style="display:flex;align-items:center;gap:14px">
+        <div class="mark" style="width:48px;height:48px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <span class="eyebrow">Sent to Dajon</span>
+      </div>
+      <div><h1>Thanks, ${first}. Pick a time to talk.</h1></div>
+      <p class="lead">Grab a free 15-minute strategy session right now. If nothing fits, no problem: Dajon will reach out at <strong>${esc(p.email)}</strong> within one business day.</p>
+      <div id="calendly" style="width:100%;min-width:320px;height:720px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)"></div>
+      <a class="btn btn-ghost" href="${esc(bookUrl)}" target="_blank" rel="noopener" style="align-self:stretch;justify-content:center">Open the calendar in a new tab</a>
+      <div class="summary">
+        <div><span>Needs</span><span>${esc(p.needs.join(", "))}</span></div>
+        <div><span>Revenue</span><span>${esc(p.revenue)}</span></div>
+        <div><span>Budget</span><span>${esc(p.budget)}</span></div>
+      </div>
+      ${preview?`<p class="hint">Preview mode (no webhook set). This is what Slack would receive:</p><pre class="preview">${esc(slackText(p))}</pre>`:""}
+    </div>`;
+  mountCalendly(bookUrl);
+}
+function mountCalendly(url){
+  const el=document.getElementById("calendly"); if(!el) return;
+  const init=()=>{ try{ window.Calendly.initInlineWidget({url, parentElement:el, prefill:{}}); }catch(e){ el.hidden=true; } };
+  if(window.Calendly){ init(); return; }
+  const s=document.createElement("script"); s.src="https://assets.calendly.com/assets/external/widget.js"; s.async=true; s.onload=init; s.onerror=()=>{ el.hidden=true; };
+  document.head.appendChild(s);
+}
+
+document.addEventListener("keydown",e=>{
+  if(state.done) return;
+  const s=STEPS[state.idx]; if(s.id==="contact") return;
+  if(/^[1-9]$/.test(e.key)){ const o=s.options[+e.key-1]; if(o){ e.preventDefault(); pick(s,o); } }
+  else if(e.key==="Enter" && s.multi){ e.preventDefault(); next(); }
+});
+
+if(META_PIXEL_ID){ !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init',META_PIXEL_ID); fbq('track','PageView'); }
+
+window.addEventListener("message",e=>{ try{ if(e.origin==="https://calendly.com" && e.data && e.data.event==="calendly.event_scheduled"){ if(window.fbq) fbq("track","Schedule"); } }catch(err){} });
+
+render();
+</script>
+</body>
+</html>

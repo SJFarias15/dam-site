@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /start.html
 
-Sitemap: https://www.dambizconsulting.com/sitemap.xml
+Sitemap: https://dambizconsulting.com/sitemap.xml

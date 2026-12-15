@@ -1,7 +1,7 @@
 # DAM Consulting site (December 2026 build)
 
 ```
-index.html               Home                      https://www.dambizconsulting.com/
+index.html               Home                      https://dambizconsulting.com/
 us-business-setup.html   U.S. setup for non-residents   .../us-business-setup  (clean URL via _redirects)
 start.html               Intake questionnaire      .../start
 assets/                  site.css, logos, headshot, icons, og-image
@@ -19,6 +19,6 @@ Drag the whole `dam-site` folder onto Netlify > Deploys. Everything in it replac
 - TikTok and Facebook URLs on the About section of index.html
 
 ## After deploy
-1. Google Search Console: add property `www.dambizconsulting.com` (the TXT verification record in GoDaddy already exists, so use the DNS method), then submit `https://www.dambizconsulting.com/sitemap.xml`.
+1. Google Search Console: add property `www.dambizconsulting.com` (the TXT verification record in GoDaddy already exists, so use the DNS method), then submit `https://dambizconsulting.com/sitemap.xml`.
 2. Netlify > Domain management: make sure `www.dambizconsulting.com` is the primary domain. The `_redirects` file also forces www.
 3. Test `/start` and `/us-business-setup` without `.html` in the address.

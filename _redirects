@@ -2,5 +2,3 @@
 /start              /start.html              200
 /us-business-setup  /us-business-setup.html  200
 /international      /us-business-setup.html  301
-# Force www so there is one canonical host
-https://dambizconsulting.com/*  https://www.dambizconsulting.com/:splat  301!

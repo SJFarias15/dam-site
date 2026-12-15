@@ -104,12 +104,14 @@ input:focus,textarea:focus{border-color:var(--accent)}
 <script>
 /* ============================================================
    CONFIG
-   WEBHOOK_URL: Slack Incoming Webhook or Zapier/Make catch hook.
+   Leads are posted to /api/lead, a small server function in
+   netlify/functions/lead.mjs, which forwards them to Slack. The Slack
+   webhook URL is set in Netlify's environment variables, never here.
    META_PIXEL_ID: fires PageView on load, FlowStarted on the first answer,
-                  StepCompleted per step, and Lead on completion.
-   CALENDLY_URL: shown on the thank-you screen.
+                  StepCompleted per step, Lead on completion, Schedule on booking.
+   CALENDLY_URL: embedded on the thank-you screen.
    ============================================================ */
-const WEBHOOK_URL = "https://hooks.slack.com/services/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";
+const LEAD_ENDPOINT = "/api/lead";
 const META_PIXEL_ID = "";
 const CALENDLY_URL = "https://calendly.com/dam_consulting_advisory/15-min-strategy-session";
 
@@ -218,16 +220,13 @@ function slackText(p){
     p.notes?`*Notes:* ${p.notes}`:null, `_${p.submitted_at}_`].filter(Boolean).join("\n");
 }
 async function send(p){
-  if(!WEBHOOK_URL) return {mode:"preview"};
-  const isSlack = /hooks\.slack\.com/.test(WEBHOOK_URL);
-  const body = isSlack ? JSON.stringify({text:slackText(p)}) : JSON.stringify(p);
+  if(location.protocol==="file:") return {mode:"preview"};
   try{
-    const r = await fetch(WEBHOOK_URL,{method:"POST",mode:isSlack?"no-cors":"cors",headers:isSlack?{}:{"Content-Type":"application/json"},body});
-    if(!isSlack && !r.ok) throw new Error("HTTP "+r.status);
-    return {mode:"sent"};
-  }catch(e){
-    try{ await fetch(WEBHOOK_URL,{method:"POST",mode:"no-cors",body}); return {mode:"sent"}; }catch(e2){ return {mode:"failed",error:String(e2)}; }
-  }
+    const r = await fetch(LEAD_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)});
+    const j = await r.json().catch(()=>({}));
+    if(r.ok && j.ok) return {mode:"sent"};
+    return {mode:"failed",error:j.error||("HTTP "+r.status)};
+  }catch(e){ return {mode:"failed",error:String(e)}; }
 }
 async function onSubmit(ev){
   ev.preventDefault();
@@ -266,7 +265,7 @@ function renderDone(){
         <div><span>Revenue</span><span>${esc(p.revenue)}</span></div>
         <div><span>Budget</span><span>${esc(p.budget)}</span></div>
       </div>
-      ${preview?`<p class="hint">Preview mode (no webhook set). This is what Slack would receive:</p><pre class="preview">${esc(slackText(p))}</pre>`:""}
+      ${preview?`<p class="hint">Preview mode (local file). This is what Slack would receive:</p><pre class="preview">${esc(slackText(p))}</pre>`:""}
     </div>`;
   mountCalendly(bookUrl);
 }

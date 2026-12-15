@@ -13,6 +13,7 @@ _redirects, _headers     Netlify: clean URLs, force www, caching
 Drag the whole `dam-site` folder onto Netlify > Deploys. Everything in it replaces the previous deploy.
 
 ## Still blank (search and replace)
+- Slack: set `SLACK_WEBHOOK_URL` in Netlify > Project configuration > Environment variables. Never put it in a file.
 - `META_PIXEL_ID = ""` in start.html, and the `<!-- META PIXEL -->` comment in index.html and us-business-setup.html
 - `CALENDLY_URL` in start.html
 - `[EMAIL]`, `[PHONE]`, `hello@dambizconsulting.com`, `tel:+10000000000` in the footer (index.html and us-business-setup.html)

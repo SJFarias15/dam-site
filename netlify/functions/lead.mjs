@@ -1,6 +1,7 @@
 // Receives intake submissions from start.html and posts them to Slack.
-// The webhook URL lives in the SLACK_WEBHOOK_URL environment variable
-// (Netlify > Project configuration > Environment variables), never in code.
+// Secrets live in Netlify environment variables, never in code:
+//   SLACK_WEBHOOK_URL  - Slack incoming webhook
+//   SHEETS_WEBHOOK_URL - Google Apps Script web app URL (tools/google-sheet-receiver.gs)
 
 const ALLOWED = ["https://dambizconsulting.com", "https://www.dambizconsulting.com"];
 
@@ -42,9 +43,22 @@ export default async (req) => {
     return new Response(JSON.stringify({ ok: false, error: "invalid" }), { status: 400, headers: { ...cors, "Content-Type": "application/json" } });
   }
 
-  const r = await fetch(hook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: text(p) }) });
-  const ok = r.ok;
-  return new Response(JSON.stringify({ ok }), { status: ok ? 200 : 502, headers: { ...cors, "Content-Type": "application/json" } });
+  p.referrer = clean(body.referrer, 300);
+  p.received_at = new Date().toISOString();
+
+  // Send to Slack and to the Google Sheet in parallel. The lead counts as
+  // delivered if EITHER one succeeds, so a Slack outage never loses a lead.
+  const sheetUrl = process.env.SHEETS_WEBHOOK_URL;
+  const [slack, sheet] = await Promise.allSettled([
+    fetch(hook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: text(p) }) }),
+    sheetUrl ? fetch(sheetUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(p), redirect: "follow" }) : Promise.reject(new Error("no sheet")),
+  ]);
+  const slackOk = slack.status === "fulfilled" && slack.value.ok;
+  const sheetOk = sheet.status === "fulfilled" && sheet.value.ok;
+  if (!slackOk) console.error("slack failed", slack.status === "fulfilled" ? slack.value.status : String(slack.reason));
+  if (sheetUrl && !sheetOk) console.error("sheet failed", sheet.status === "fulfilled" ? sheet.value.status : String(sheet.reason));
+  const ok = slackOk || sheetOk;
+  return new Response(JSON.stringify({ ok, slack: slackOk, sheet: sheetOk }), { status: ok ? 200 : 502, headers: { ...cors, "Content-Type": "application/json" } });
 };
 
 export const config = { path: "/api/lead" };

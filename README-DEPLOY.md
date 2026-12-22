@@ -14,7 +14,7 @@ Drag the whole `dam-site` folder onto Netlify > Deploys. Everything in it replac
 
 ## Still blank (search and replace)
 - Slack: set `SLACK_WEBHOOK_URL` in Netlify > Project configuration > Environment variables. Never put it in a file.
-- `META_PIXEL_ID = ""` in start.html, and the `<!-- META PIXEL -->` comment in index.html and us-business-setup.html
+- (Done) Meta Pixel 1486805150260432 is installed on all three pages. Keep it in this repo: every push redeploys the site from here.
 - `CALENDLY_URL` in start.html
 - `[EMAIL]`, `[PHONE]`, `hello@dambizconsulting.com`, `tel:+10000000000` in the footer (index.html and us-business-setup.html)
 - TikTok and Facebook URLs on the About section of index.html

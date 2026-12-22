@@ -112,7 +112,7 @@ input:focus,textarea:focus{border-color:var(--accent)}
    CALENDLY_URL: embedded on the thank-you screen.
    ============================================================ */
 const LEAD_ENDPOINT = "/api/lead";
-const META_PIXEL_ID = "";
+const META_PIXEL_ID = "1486805150260432";
 const CALENDLY_URL = "https://calendly.com/dam_consulting_advisory/15-min-strategy-session";
 
 const STEPS = [
@@ -240,7 +240,7 @@ async function onSubmit(ev){
   const p=buildPayload();
   const res=await send(p);
   if(res.mode==="failed"){ btn.disabled=false; btn.innerHTML="Send to Dajon "+arrow; err.textContent="We couldn't send that. Check your connection and try again."; return; }
-  try{ if(window.fbq) fbq("track","Lead",{content_name:"DAM intake",content_category:p.needs.join(", ")}); }catch(e){}
+  try{ if(window.fbq){ const q=["$250K to $1M","Over $1M"].includes(p.revenue) && ["$750 to $2,000","Over $2,000"].includes(p.budget); const ev={content_name:"DAM intake",content_category:p.needs.join(", "),revenue:p.revenue,budget:p.budget,qualified:q?"yes":"no"}; fbq("track","Lead",ev); if(q) fbq("trackCustom","QualifiedLead",ev); } }catch(e){}
   state.done=true; state.result=res; state.payload=p;
   try{ localStorage.removeItem("dam-intake-draft"); }catch(e){}
   render();

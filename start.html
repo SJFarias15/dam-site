@@ -18,14 +18,14 @@
 <meta property="og:url" content="https://dambizconsulting.com/start.html">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://dambizconsulting.com/assets/og-image.png">
-<link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Inter:wght@400;500;600&amp;display=optional" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Inter:wght@400;500;600&amp;display=optional"></noscript>
 <style>
 :root{
   --bg:#F4FAFD; --card:#FFFFFF; --fg:#13232B; --muted:#4E6471;
-  --accent:#1B8FC9; --accent-dk:#146E9B; --tint:#EAF5FB; --line:#CFE6F3; --on-accent:#FFFFFF;
+  --accent:#146E9B; --accent-dk:#105D84; --tint:#EAF5FB; --line:#CFE6F3; --on-accent:#FFFFFF;
   --ok:#1F8A5A; --err:#C2410C;
   --display:"Fraunces",Georgia,serif; --body:"Inter",system-ui,-apple-system,sans-serif;
 }
@@ -46,8 +46,8 @@ img{max-width:100%}
 @media (prefers-reduced-motion:reduce){.screen{animation:none}.rail i{transition:none}}
 .eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
 h1,h2{font-family:var(--display);font-weight:500;letter-spacing:-0.015em;margin:0;text-wrap:balance;line-height:1.12}
-h1{font-size:40px}h2{font-size:32px}
-@media (max-width:480px){h1{font-size:32px}h2{font-size:27px}}
+h1,h2{font-size:32px}
+@media (max-width:480px){h1,h2{font-size:27px}}
 p{margin:0;line-height:1.6}
 .lead{color:var(--muted);font-size:17px;max-width:52ch}
 .opts{display:flex;flex-direction:column;gap:10px}
@@ -55,13 +55,14 @@ p{margin:0;line-height:1.6}
 .opt:hover{border-color:var(--accent);background:var(--tint)}
 .opt:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .opt[aria-checked="true"]{border-color:var(--accent);background:var(--tint)}
-.opt .box{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--on-accent);transition:background .15s,border-color .15s}
+.opt .box{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid #788D98;display:flex;align-items:center;justify-content:center;color:var(--on-accent);transition:background .15s,border-color .15s}
 .opt .box.round{border-radius:999px}
 .opt[aria-checked="true"] .box{background:var(--accent);border-color:var(--accent)}
 .opt .box svg{opacity:0}.opt[aria-checked="true"] .box svg{opacity:1}
 .opt .key{margin-left:auto;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-variant-numeric:tabular-nums}
 .actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font:inherit;font-size:16px;font-weight:600;border:1.5px solid transparent;cursor:pointer;transition:background .15s,transform .15s;text-decoration:none}
+.btn[hidden]{display:none}
 .btn:hover{transform:translateY(-1px)}
 .btn-primary{background:var(--accent);color:var(--on-accent)}.btn-primary:hover{background:var(--accent-dk)}
 .btn-primary:disabled{opacity:.45;cursor:not-allowed;transform:none}
@@ -71,7 +72,7 @@ p{margin:0;line-height:1.6}
 .field{display:flex;flex-direction:column;gap:6px}
 .field label{font-size:14px;font-weight:600}
 .field label span{color:var(--muted);font-weight:400}
-input,textarea{font:inherit;font-size:16px;padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);width:100%;min-height:50px}
+input,textarea{font:inherit;font-size:16px;padding:14px 16px;border-radius:12px;border:1.5px solid #788D98;background:var(--card);color:var(--fg);width:100%;min-height:50px}
 textarea{min-height:96px;resize:vertical}
 input:focus,textarea:focus{border-color:var(--accent)}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -85,20 +86,20 @@ input:focus,textarea:focus{border-color:var(--accent)}
 .summary div span:last-child{text-align:right;font-weight:500}
 .preview{width:100%;background:var(--tint);border-radius:12px;padding:14px;font-size:12px;line-height:1.5;color:var(--muted);overflow-x:auto;white-space:pre-wrap;word-break:break-word}
 .foot{text-align:center;font-size:12px;color:var(--muted)}
-.foot a{color:var(--accent);text-decoration:none}
+.foot a{color:var(--accent);text-decoration:underline}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="brand">
-    <a class="logo" href="index.html" aria-label="DAM Consulting home"><img src="assets/dam-logo.png" alt="DAM Consulting" style="height:44px;width:auto;display:block"></a>
+    <a class="logo" href="/" aria-label="DAM Consulting home"><img src="assets/dam-logo-display.webp" alt="DAM Consulting" width="384" height="115" style="height:44px;width:auto;display:block"></a>
     <div class="step" id="stepLabel">Step 1 of 4</div>
   </header>
   <div class="rail" aria-hidden="true"><i id="railFill"></i></div>
 
   <main class="card" id="card" aria-live="polite"></main>
 
-  <p class="foot">Takes about 60 seconds. Your info goes straight to Dajon, never to a list. <a href="index.html">dambizconsulting.com</a></p>
+  <p class="foot">Takes about 60 seconds. Your info goes straight to Dajon, never to a list. <a href="/">dambizconsulting.com</a></p>
 </div>
 
 <script>
@@ -148,7 +149,7 @@ function render(){
   card.innerHTML = `
     <div class="screen">
       <span class="eyebrow">${esc(s.eyebrow)}</span>
-      <div><h2>${esc(s.title)}</h2></div>
+      <div><h1>${esc(s.title)}</h1></div>
       <p class="lead">${esc(s.lead)}</p>
       <div class="opts" role="${s.multi?"group":"radiogroup"}" aria-label="${esc(s.title)}">
         ${s.options.map((o,i)=>`<button type="button" class="opt" role="${s.multi?"checkbox":"radio"}" aria-checked="${chosen.includes(o)}" data-opt="${esc(o)}">
@@ -179,7 +180,7 @@ function renderContact(s){
   card.innerHTML = `
     <form class="screen" id="contactForm" novalidate>
       <span class="eyebrow">${esc(s.eyebrow)}</span>
-      <div><h2>${esc(s.title)}</h2></div>
+      <div><h1>${esc(s.title)}</h1></div>
       <p class="lead">${esc(s.lead)}</p>
       <div class="fields">
         <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" required value="${esc(c.name)}"></div>
@@ -258,7 +259,7 @@ function renderDone(){
       </div>
       <div><h1>Thanks, ${first}. Pick a time to talk.</h1></div>
       <p class="lead">Grab a free 15-minute strategy session right now. If nothing fits, no problem: Dajon will reach out at <strong>${esc(p.email)}</strong> within one business day.</p>
-      <div id="calendly" style="width:100%;min-width:320px;height:720px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)"></div>
+      <div id="calendly" style="width:100%;min-width:0;height:720px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)"></div>
       <a class="btn btn-ghost" href="${esc(bookUrl)}" target="_blank" rel="noopener" style="align-self:stretch;justify-content:center">Open the calendar in a new tab</a>
       <div class="summary">
         <div><span>Needs</span><span>${esc(p.needs.join(", "))}</span></div>
@@ -271,6 +272,13 @@ function renderDone(){
 }
 function mountCalendly(url){
   const el=document.getElementById("calendly"); if(!el) return;
+  if (!document.getElementById("calendly-styles")) {
+    const styles = document.createElement("link");
+    styles.id = "calendly-styles";
+    styles.rel = "stylesheet";
+    styles.href = "https://assets.calendly.com/assets/external/widget.css";
+    document.head.appendChild(styles);
+  }
   const init=()=>{ try{ window.Calendly.initInlineWidget({url, parentElement:el, prefill:{}}); }catch(e){ el.hidden=true; } };
   if(window.Calendly){ init(); return; }
   const s=document.createElement("script"); s.src="https://assets.calendly.com/assets/external/widget.js"; s.async=true; s.onload=init; s.onerror=()=>{ el.hidden=true; };
